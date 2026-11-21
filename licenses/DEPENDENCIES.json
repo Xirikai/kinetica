@@ -1,0 +1,58 @@
+[
+  {
+    "name": "@capacitor/android",
+    "version": "8.6.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/ionic-team/capacitor.git",
+    "notices": 1
+  },
+  {
+    "name": "@capacitor/app",
+    "version": "8.1.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/ionic-team/capacitor-plugins.git",
+    "notices": 1
+  },
+  {
+    "name": "@capacitor/core",
+    "version": "8.6.2",
+    "license": "MIT",
+    "repository": "git+https://github.com/ionic-team/capacitor.git",
+    "notices": 1
+  },
+  {
+    "name": "@capacitor/filesystem",
+    "version": "8.1.5",
+    "license": "MIT",
+    "repository": "https://github.com/ionic-team/capacitor-filesystem.git",
+    "notices": 1
+  },
+  {
+    "name": "@capacitor/share",
+    "version": "8.0.3",
+    "license": "MIT",
+    "repository": "git+https://github.com/ionic-team/capacitor-plugins.git",
+    "notices": 1
+  },
+  {
+    "name": "@capacitor/synapse",
+    "version": "1.0.4",
+    "license": "ISC",
+    "repository": "",
+    "notices": 1
+  },
+  {
+    "name": "matter-js",
+    "version": "0.20.0",
+    "license": "MIT",
+    "repository": "https://github.com/liabru/matter-js.git",
+    "notices": 1
+  },
+  {
+    "name": "tslib",
+    "version": "2.9.1",
+    "license": "0BSD",
+    "repository": "https://github.com/Microsoft/tslib.git",
+    "notices": 1
+  }
+]

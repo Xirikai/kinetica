@@ -1,0 +1,14 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import Matter from 'matter-js';
+import {Playground,validateScene,MAX_BODIES} from '../web/world.mjs';
+const make=()=>new Playground(Matter);
+test('gravity, collision and finite resting position',()=>{const w=make(),b=w.create('box',500,100);for(let i=0;i<1200;i++)w.step();assert.ok(b.position.y>900&&b.position.y<960);assert.ok(validateScene(w.snapshot()));});
+test('all presets survive simulation and serialize',()=>{for(const p of ['starter','domino','bridge','pendulum','empty']){const w=make();w.preset(p);for(let i=0;i<1200;i++)w.step();const s=w.snapshot();assert.ok(validateScene(s),p);const other=make();other.restore(s);assert.equal(other.bodies.length,w.bodies.length);assert.equal(other.links.length,w.links.length);assert.deepEqual(other.snapshot(),s);}});
+test('invalid import cannot replace existing scene',()=>{const w=make();w.preset('starter');const before=w.snapshot();assert.throws(()=>w.restore({...before,bodies:[{...before.bodies[0],x:NaN}]}));assert.deepEqual(w.snapshot(),before);assert.equal(validateScene({...before,links:[{uid:'bad',a:'unknown'}]}),false);});
+test('deleting a body deletes attached constraints',()=>{const w=make(),a=w.create('ball',300,200),b=w.create('box',400,300);w.connect(a,b,a.position,b.position);w.delete(a);assert.equal(w.bodies.length,1);assert.equal(w.links.length,0);assert.ok(validateScene(w.snapshot()));});
+test('fixed object stays put; unfreeze falls',()=>{const w=make(),b=w.create('box',500,300);w.freeze(b,true);for(let i=0;i<100;i++)w.step();assert.equal(b.position.y,300);w.freeze(b,false);for(let i=0;i<100;i++)w.step();assert.ok(b.position.y>350);});
+test('materials change density and bounce',()=>{const w=make(),b=w.create('ball',300,300);const mass=b.mass;w.material(b,'metal');assert.ok(b.mass>mass*4);w.material(b,'rubber');assert.equal(b.restitution,.82);});
+test('zero gravity and reversed gravity remain serializable',()=>{const w=make();w.gravity(0,0);const b=w.create('ball',500,400);for(let i=0;i<100;i++)w.step();assert.equal(b.position.y,400);w.gravity(0,-2);for(let i=0;i<2400;i++)w.step();assert.ok(validateScene(w.snapshot()));assert.equal(w.bodies.length,0);});
+test('body limit is enforced',()=>{const w=make();for(let i=0;i<MAX_BODIES;i++)w.create('box',100+(i%20)*65,50+Math.floor(i/20)*75);assert.throws(()=>w.create('ball',400,400));assert.ok(validateScene(w.snapshot()));});
+test('anchored pendulum and impulses remain finite',()=>{const w=make();w.preset('pendulum');for(let i=0;i<1000;i++){if(i%100===0)w.push({x:800,y:600});w.step();}assert.equal(w.links.length,5);assert.ok(validateScene(w.snapshot()));});

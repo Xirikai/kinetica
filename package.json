@@ -1,0 +1,67 @@
+{
+  "name": "kinetica-sandbox",
+  "productName": "Кинетика",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "desktop.cjs",
+  "description": "Физическая 2D-песочница для Windows и Android",
+  "author": "Personal Toys",
+  "scripts": {
+    "prepare:web": "node scripts/prepare.mjs",
+    "preview": "node scripts/preview.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "start": "electron .",
+    "build:windows": "npm run prepare:web && electron-builder --win portable",
+    "android:sync": "node scripts/prepare-legal.mjs && npm run prepare:web && cap sync android",
+    "setup": "node scripts/setup-runtime.mjs"
+  },
+  "dependencies": {
+    "matter-js": "0.20.0",
+    "@capacitor/core": "8.6.2",
+    "@capacitor/android": "8.6.2",
+    "@capacitor/app": "8.1.2",
+    "@capacitor/filesystem": "8.1.5",
+    "@capacitor/share": "8.0.3"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.0",
+    "@capacitor/cli": "8.6.2"
+  },
+  "build": {
+    "appId": "com.personaltoys.kinetica",
+    "productName": "Кинетика",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "desktop.cjs",
+      "web/**/*",
+      "package.json",
+      "LICENSE",
+      "THIRD-PARTY.md",
+      "licenses/**/*"
+    ],
+    "compression": "store",
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "web/icon.ico",
+      "signExecutable": false
+    },
+    "portable": {
+      "artifactName": "Kinetica-Windows-v1.0.exe"
+    }
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  }
+}
